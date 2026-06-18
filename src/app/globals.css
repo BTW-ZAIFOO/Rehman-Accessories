@@ -13,6 +13,9 @@
   --accent: #000000;
   --accent-invert: #ffffff;
   --muted: #666666;
+
+  /* Custom Premium Kinetic Durations */
+  --ease-elastic: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Force dark tokens when the manual script toggles the .dark class */
@@ -36,7 +39,9 @@ body {
   background: var(--background);
   font-family: 'Inter', sans-serif;
   overflow-x: hidden;
-  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  transition: background-color 0.5s cubic-bezier(0.16, 1, 0.3, 1), 
+              color 0.5s cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Premium Adaptive Glassmorphic Layout Utilities */
@@ -45,7 +50,8 @@ body {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--card-border);
-  transition: background-color 0.3s ease, border-color 0.3s ease;
+  transition: background-color 0.4s var(--ease-elastic), 
+              border-color 0.4s var(--ease-elastic);
 }
 
 .glass-nav {
@@ -53,17 +59,75 @@ body {
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--card-border);
-  transition: background-color 0.3s ease, border-color 0.3s ease;
+  transition: background-color 0.4s var(--ease-elastic), 
+              border-color 0.4s var(--ease-elastic);
 }
 
-/* Custom Scrollbar Configuration */
+/* Custom Minimalist Scrollbar Configuration */
 ::-webkit-scrollbar {
   width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
   background: var(--background);
 }
 ::-webkit-scrollbar-thumb {
   background: var(--card-border);
-  border-radius: 3px;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+/* ========================================================= */
+/* PREMIUM HARDWARE SHOWROOM KINETIC FRAMES                 */
+/* ========================================================= */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0; 
+    transform: translateY(16px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes scaleUp {
+  from { 
+    opacity: 0; 
+    transform: scale(0.97) translateY(4px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: scale(1) translateY(0); 
+  }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Production-Grade CSS Animation Binding Nodes */
+.animate-fade-in { 
+  animation: fadeIn 0.5s var(--ease-elastic) forwards; 
+}
+
+.animate-slide-up { 
+  animation: slideUp 0.6s var(--ease-elastic) forwards; 
+}
+
+.animate-scale-up { 
+  animation: scaleUp 0.4s var(--ease-elastic) forwards; 
+}
+
+.animate-spin-slow { 
+  animation: spinSlow 12s linear infinite; 
 }

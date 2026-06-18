@@ -1,52 +1,89 @@
 'use client';
 
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useCallback, useMemo, ReactNode } from 'react';
 import { AccessoryCategory } from '@/types/product';
 
-interface FilterContextType {
-  selectedCategory: AccessoryCategory | 'All';
-  setSelectedCategory: (category: AccessoryCategory | 'All') => void;
+// Define explicit string literal macro for the global clear state
+export type FilterCategorySelection = AccessoryCategory | 'All';
+
+interface FilterContextState {
+  selectedCategory: FilterCategorySelection;
   selectedModel: string;
-  setSelectedModel: (model: string) => void;
   searchQuery: string;
+}
+
+interface FilterContextActions {
+  setSelectedCategory: (category: FilterCategorySelection) => void;
+  setSelectedModel: (model: string) => void;
   setSearchQuery: (query: string) => void;
   resetFilters: () => void;
 }
 
+type FilterContextType = FilterContextState & FilterContextActions;
+
+// Semantic baseline allocation for structural reset loops
+const INITIAL_STATE: FilterContextState = {
+  selectedCategory: 'All',
+  selectedModel: '',
+  searchQuery: '',
+};
+
 const FilterContext = createContext<FilterContextType | undefined>(undefined);
 
-export function FilterProvider({ children }: { children: ReactNode }) {
-  const [selectedCategory, setSelectedCategory] = useState<AccessoryCategory | 'All'>('All');
-  const [selectedModel, setSelectedModel] = useState<string>('');
-  const [searchQuery, setSearchQuery] = useState<string>('');
+interface FilterProviderProps {
+  children: ReactNode;
+}
 
-  const resetFilters = () => {
-    setSelectedCategory('All');
-    setSelectedModel('');
-    setSearchQuery('');
-  };
+/**
+ * Global State Engine sync block handling deep inventory filtering loops across the catalog workspace.
+ */
+export function FilterProvider({ children }: FilterProviderProps) {
+  const [state, setState] = useState<FilterContextState>(INITIAL_STATE);
+
+  // Memoized functional state updating mutations to preserve component tree reference structures
+  const setSelectedCategory = useCallback((category: FilterCategorySelection) => {
+    setState((prev) => ({ ...prev, selectedCategory: category }));
+  }, []);
+
+  const setSelectedModel = useCallback((model: string) => {
+    setState((prev) => ({ ...prev, selectedModel: model }));
+  }, []);
+
+  const setSearchQuery = useCallback((query: string) => {
+    setState((prev) => ({ ...prev, searchQuery: query }));
+  }, []);
+
+  const resetFilters = useCallback(() => {
+    setState(INITIAL_STATE);
+  }, []);
+
+  // Structural runtime tracking matrix grouping to shield consumers against unnecessary component recalculations
+  const contextValue = useMemo<FilterContextType>(() => ({
+    ...state,
+    setSelectedCategory,
+    setSelectedModel,
+    setSearchQuery,
+    resetFilters,
+  }), [state, setSelectedCategory, setSelectedModel, setSearchQuery, resetFilters]);
 
   return (
-    <FilterContext.Provider
-      value={{
-        selectedCategory,
-        setSelectedCategory,
-        selectedModel,
-        setSelectedModel,
-        searchQuery,
-        setSearchQuery,
-        resetFilters,
-      }}
-    >
+    <FilterContext.Provider value={contextValue}>
       {children}
     </FilterContext.Provider>
   );
 }
 
-export function useFilters() {
+/**
+ * Access hook providing strongly-typed state access loops down to layout children trees.
+ */
+export function useFilters(): FilterContextType {
   const context = useContext(FilterContext);
-  if (!context) {
-    throw new Error('useFilters must be used within a FilterProvider');
+  
+  if (process.env.NODE_ENV !== 'production' && !context) {
+    throw new Error(
+      '[Rehman Studio Framework Exception]: useFilters execution node context is unallocated. Ensure context consumers reside nested deep inside an active <FilterProvider /> layout framework structure block.'
+    );
   }
-  return context;
+  
+  return context!;
 }
