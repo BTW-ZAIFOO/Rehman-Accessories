@@ -1,26 +1,69 @@
 @import "tailwindcss";
 
+/* ========================================================= */
+/* DESIGN TOKENS MATRIX                                      */
+/* ========================================================= */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Premium Studio Light Mode */
+  --background: #fcfcfc;
+  --foreground: #111111;
+  --card-bg: rgba(0, 0, 0, 0.02);
+  --card-border: rgba(0, 0, 0, 0.06);
+  --nav-bg: rgba(252, 252, 252, 0.8);
+  --accent: #000000;
+  --accent-invert: #ffffff;
+  --muted: #666666;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Force dark tokens when the manual script toggles the .dark class */
+html.dark {
+  /* Premium Studio Dark Mode */
+  --background: #0a0a0a;
+  --foreground: #f5f5f5;
+  --card-bg: rgba(255, 255, 255, 0.02);
+  --card-border: rgba(255, 255, 255, 0.06);
+  --nav-bg: rgba(10, 10, 10, 0.8);
+  --accent: #ffffff;
+  --accent-invert: #000000;
+  --muted: #a0a0a0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* ========================================================= */
+/* BASE RUNTIME ELEMENTS                                     */
+/* ========================================================= */
 body {
-  background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Premium Adaptive Glassmorphic Layout Utilities */
+.glass-panel {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.glass-nav {
+  background: var(--nav-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--card-border);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Custom Scrollbar Configuration */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--card-border);
+  border-radius: 3px;
 }
