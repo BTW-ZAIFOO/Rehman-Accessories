@@ -1,14 +1,16 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { useRouter } from 'next/navigation';
-import { Product } from '@/types/product';
+import React from "react";
+import { useRouter } from "next/navigation";
+import { Product } from "@/types/product";
 
 interface ShowroomSpotlightProps {
   products: Product[];
 }
 
-export default function ShowroomSpotlight({ products }: ShowroomSpotlightProps) {
+export default function ShowroomSpotlight({
+  products,
+}: ShowroomSpotlightProps) {
   const router = useRouter();
 
   return (
@@ -24,15 +26,15 @@ export default function ShowroomSpotlight({ products }: ShowroomSpotlightProps) 
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
         {products.map((product) => (
-          <div 
+          <div
             key={product.id}
             className="group rounded-2xl overflow-hidden bg-white dark:bg-neutral-900/30 border border-neutral-200 dark:border-neutral-800 transition-all duration-300 hover:shadow-lg flex flex-col"
           >
             {/* Image Container */}
             <div className="w-full h-56 relative overflow-hidden bg-neutral-100 dark:bg-neutral-950">
               {product.imageUrl ? (
-                <img 
-                  src={product.imageUrl} 
+                <img
+                  src={product.imageUrl}
                   alt={product.name}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   loading="lazy"
@@ -53,7 +55,7 @@ export default function ShowroomSpotlight({ products }: ShowroomSpotlightProps) 
                   {product.availability}
                 </span>
               </div>
-              
+
               <h3 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white mb-2 line-clamp-1">
                 {product.name}
               </h3>

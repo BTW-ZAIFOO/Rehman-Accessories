@@ -1,19 +1,18 @@
-'use client';
+"use client";
 
-import React from 'react';
-import Link from 'next/link';
-import { ArrowUpRight, ShieldCheck, MapPin } from 'lucide-react';
+import React from "react";
+import Link from "next/link";
+import { ArrowUpRight, ShieldCheck, MapPin } from "lucide-react";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer 
-      className="w-full py-16 mt-32 border-t bg-white dark:bg-[#060606] transition-colors duration-300" 
-      style={{ borderColor: 'var(--card-border)' }}
+    <footer
+      className="w-full py-16 mt-32 border-t bg-white dark:bg-[#060606] transition-colors duration-300"
+      style={{ borderColor: "var(--card-border)" }}
     >
       <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-12 text-xs md:gap-8">
-        
         {/* Brand Information */}
         <div className="md:col-span-5 space-y-4">
           <div className="flex items-center gap-2">
@@ -23,7 +22,9 @@ export default function Footer() {
             </span>
           </div>
           <p className="max-w-sm leading-relaxed text-neutral-500 dark:text-neutral-400">
-            Premium smartphone accessories, reliable replacement batteries, and high-fidelity display panels. Quality-assured hardware for every device.
+            Premium smartphone accessories, reliable replacement batteries, and
+            high-fidelity display panels. Quality-assured hardware for every
+            device.
           </p>
         </div>
 
@@ -34,13 +35,13 @@ export default function Footer() {
           </span>
           <ul className="space-y-3 flex flex-col font-medium">
             {[
-              { label: 'Home', path: '/' },
-              { label: 'Catalog', path: '/catalog' },
-              { label: 'Support', path: '/contact' },
+              { label: "Home", path: "/" },
+              { label: "Catalog", path: "/catalog" },
+              { label: "Support", path: "/contact" },
             ].map((link) => (
               <li key={link.path}>
-                <Link 
-                  href={link.path} 
+                <Link
+                  href={link.path}
                   className="group inline-flex items-center gap-1 transition-all duration-200 hover:text-neutral-900 dark:hover:text-white text-neutral-600 dark:text-neutral-400"
                 >
                   <span>{link.label}</span>
@@ -72,17 +73,14 @@ export default function Footer() {
             </div>
           </div>
         </div>
-
       </div>
 
       {/* Footer Base */}
-      <div 
-        className="max-w-7xl mx-auto px-6 mt-16 pt-8 border-t flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] uppercase tracking-widest font-bold text-neutral-400" 
-        style={{ borderColor: 'var(--card-border)' }}
+      <div
+        className="max-w-7xl mx-auto px-6 mt-16 pt-8 border-t flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] uppercase tracking-widest font-bold text-neutral-400"
+        style={{ borderColor: "var(--card-border)" }}
       >
-        <div>
-          © {currentYear} Rehman Mobile. All rights reserved.
-        </div>
+        <div>© {currentYear} Rehman Mobile. All rights reserved.</div>
         <div className="flex items-center gap-6 normal-case tracking-normal font-medium">
           <span>v1.0.0</span>
         </div>

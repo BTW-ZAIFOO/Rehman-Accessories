@@ -1,18 +1,18 @@
 /**
  * Product categories for catalog filtering and site navigation.
  */
-export type AccessoryCategory = 
-  | 'Protection' 
-  | 'Power' 
-  | 'Audio' 
-  | 'Utility' 
-  | 'Batteries' 
-  | 'Panels';
+export type AccessoryCategory =
+  | "Protection"
+  | "Power"
+  | "Audio"
+  | "Utility"
+  | "Batteries"
+  | "Panels";
 
 /**
  * Real-time inventory status indicators.
  */
-export type ProductAvailability = 'In Stock' | 'Limited' | 'Coming Soon';
+export type ProductAvailability = "In Stock" | "Limited" | "Coming Soon";
 
 /**
  * Optional attributes for product variants.
@@ -49,5 +49,5 @@ export interface Product {
  * Utility to extract the primary display label from a variant.
  */
 export function getVariantLabel(variant: ProductVariant): string {
-  return variant.color || variant.capacity || variant.panelType || 'Standard';
+  return variant.color || variant.capacity || variant.panelType || "Standard";
 }

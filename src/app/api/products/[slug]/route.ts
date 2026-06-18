@@ -1,6 +1,6 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { connectToDatabase } from '@/lib/db';
-import Product from '@/models/Product';
+import { NextRequest, NextResponse } from "next/server";
+import { connectToDatabase } from "@/lib/db";
+import Product from "@/models/Product";
 
 interface RouteContext {
   params: Promise<{ slug: string }>;
@@ -13,14 +13,14 @@ interface RouteContext {
 export async function GET(request: NextRequest, context: RouteContext) {
   try {
     await connectToDatabase();
-    
+
     // Safely read the dynamic URL params
     const { slug } = await context.params;
 
     if (!slug) {
       return NextResponse.json(
-        { success: false, error: 'Product name handle is missing.' }, 
-        { status: 400 }
+        { success: false, error: "Product name handle is missing." },
+        { status: 400 },
       );
     }
 
@@ -29,8 +29,8 @@ export async function GET(request: NextRequest, context: RouteContext) {
 
     if (!product) {
       return NextResponse.json(
-        { success: false, error: 'Product not found in our database.' }, 
-        { status: 404 }
+        { success: false, error: "Product not found in our database." },
+        { status: 404 },
       );
     }
 
@@ -38,8 +38,11 @@ export async function GET(request: NextRequest, context: RouteContext) {
   } catch (error: any) {
     console.error(`[API Error - Fetching single product details]:`, error);
     return NextResponse.json(
-      { success: false, error: 'Something went wrong while getting product details.' },
-      { status: 500 }
+      {
+        success: false,
+        error: "Something went wrong while getting product details.",
+      },
+      { status: 500 },
     );
   }
 }

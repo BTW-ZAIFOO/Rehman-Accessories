@@ -1,9 +1,16 @@
-'use client';
+"use client";
 
-import React, { createContext, useContext, useState, useCallback, useMemo, ReactNode } from 'react';
-import { AccessoryCategory } from '@/types/product';
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useCallback,
+  useMemo,
+  ReactNode,
+} from "react";
+import { AccessoryCategory } from "@/types/product";
 
-export type FilterCategorySelection = AccessoryCategory | 'All';
+export type FilterCategorySelection = AccessoryCategory | "All";
 
 interface FilterState {
   selectedCategory: FilterCategorySelection;
@@ -21,9 +28,9 @@ interface FilterActions {
 type FilterContextType = FilterState & FilterActions;
 
 const INITIAL_STATE: FilterState = {
-  selectedCategory: 'All',
-  selectedModel: '',
-  searchQuery: '',
+  selectedCategory: "All",
+  selectedModel: "",
+  searchQuery: "",
 };
 
 const FilterContext = createContext<FilterContextType | undefined>(undefined);
@@ -31,9 +38,12 @@ const FilterContext = createContext<FilterContextType | undefined>(undefined);
 export function FilterProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<FilterState>(INITIAL_STATE);
 
-  const setSelectedCategory = useCallback((category: FilterCategorySelection) => {
-    setState((prev) => ({ ...prev, selectedCategory: category }));
-  }, []);
+  const setSelectedCategory = useCallback(
+    (category: FilterCategorySelection) => {
+      setState((prev) => ({ ...prev, selectedCategory: category }));
+    },
+    [],
+  );
 
   const setSelectedModel = useCallback((model: string) => {
     setState((prev) => ({ ...prev, selectedModel: model }));
@@ -47,27 +57,34 @@ export function FilterProvider({ children }: { children: ReactNode }) {
     setState(INITIAL_STATE);
   }, []);
 
-  const value = useMemo(() => ({
-    ...state,
-    setSelectedCategory,
-    setSelectedModel,
-    setSearchQuery,
-    resetFilters,
-  }), [state, setSelectedCategory, setSelectedModel, setSearchQuery, resetFilters]);
+  const value = useMemo(
+    () => ({
+      ...state,
+      setSelectedCategory,
+      setSelectedModel,
+      setSearchQuery,
+      resetFilters,
+    }),
+    [
+      state,
+      setSelectedCategory,
+      setSelectedModel,
+      setSearchQuery,
+      resetFilters,
+    ],
+  );
 
   return (
-    <FilterContext.Provider value={value}>
-      {children}
-    </FilterContext.Provider>
+    <FilterContext.Provider value={value}>{children}</FilterContext.Provider>
   );
 }
 
 export function useFilters() {
   const context = useContext(FilterContext);
-  
+
   if (!context) {
-    throw new Error('useFilters must be used within a FilterProvider');
+    throw new Error("useFilters must be used within a FilterProvider");
   }
-  
+
   return context;
 }

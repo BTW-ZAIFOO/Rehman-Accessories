@@ -22,7 +22,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Rehman Mobile | Premium Accessories, Batteries & Panels",
-  description: "Explore our collection of premium smartphone hardware, zero-cycle batteries, and high-fidelity display panels.",
+  description:
+    "Explore our collection of premium smartphone hardware, zero-cycle batteries, and high-fidelity display panels.",
   icons: {
     icon: "/favicon.ico",
   },
@@ -52,15 +53,13 @@ export default function RootLayout({
         <ThemeProvider>
           <FilterProvider>
             <CartProvider>
-              
               <Header />
-              
+
               <main className="grow pt-16 md:pt-24 transition-opacity duration-300">
                 {children}
               </main>
-              
+
               <Footer />
-              
             </CartProvider>
           </FilterProvider>
         </ThemeProvider>

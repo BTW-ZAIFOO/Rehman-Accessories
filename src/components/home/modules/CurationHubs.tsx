@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { useRouter } from 'next/navigation';
-import { useFilters } from '@/context/FilterContext';
-import { AccessoryCategory } from '@/types/product';
-import { ArrowUpRight } from 'lucide-react';
+import React from "react";
+import { useRouter } from "next/navigation";
+import { useFilters } from "@/context/FilterContext";
+import { AccessoryCategory } from "@/types/product";
+import { ArrowUpRight } from "lucide-react";
 
 interface HubItem {
   title: string;
@@ -23,7 +23,7 @@ export default function CurationHubs({ hubs }: CurationHubsProps) {
 
   const handleCategoryClick = (category: AccessoryCategory) => {
     setSelectedCategory(category);
-    router.push('/catalog');
+    router.push("/catalog");
   };
 
   return (
@@ -39,7 +39,7 @@ export default function CurationHubs({ hubs }: CurationHubsProps) {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
         {hubs.map((hub) => (
-          <div 
+          <div
             key={hub.title}
             onClick={() => handleCategoryClick(hub.category)}
             className="group relative p-8 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white/50 dark:bg-neutral-900/50 backdrop-blur-sm transition-all duration-300 hover:border-neutral-400 dark:hover:border-neutral-600 hover:-translate-y-1 cursor-pointer flex flex-col justify-between min-h-[190px]"
@@ -55,9 +55,9 @@ export default function CurationHubs({ hubs }: CurationHubsProps) {
                 {hub.desc}
               </p>
             </div>
-            
+
             <div className="flex items-center gap-1.5 text-[11px] font-bold tracking-widest uppercase mt-8 text-neutral-900 dark:text-white group-hover:gap-2.5 transition-all">
-              <span>View Collection</span> 
+              <span>View Collection</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </div>
           </div>

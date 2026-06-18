@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { useTheme } from '@/context/ThemeContext';
-import { Sun, Moon, ArrowUpRight, Menu, X } from 'lucide-react';
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useTheme } from "@/context/ThemeContext";
+import { Sun, Moon, ArrowUpRight, Menu, X } from "lucide-react";
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -16,8 +16,8 @@ export default function Header() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   useEffect(() => {
@@ -25,25 +25,24 @@ export default function Header() {
   }, [pathname]);
 
   const navLinks = [
-    { name: 'Home', href: '/' },
-    { name: 'Catalog', href: '/catalog' },
-    { name: 'Support', href: '/contact' },
+    { name: "Home", href: "/" },
+    { name: "Catalog", href: "/catalog" },
+    { name: "Support", href: "/contact" },
   ];
 
   return (
     <>
-      <header 
+      <header
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
-          isScrolled 
-            ? 'glass-nav py-4 shadow-sm' 
-            : 'bg-transparent py-6 border-b border-transparent'
+          isScrolled
+            ? "glass-nav py-4 shadow-sm"
+            : "bg-transparent py-6 border-b border-transparent"
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-          
           {/* Brand */}
-          <Link 
-            href="/" 
+          <Link
+            href="/"
             className="flex items-center gap-2 group tracking-tight"
           >
             <span className="text-sm font-bold uppercase tracking-widest text-neutral-900 dark:text-white">
@@ -63,7 +62,9 @@ export default function Header() {
                   key={link.href}
                   href={link.href}
                   className={`text-xs font-bold tracking-widest uppercase transition-all duration-300 ${
-                    isActive ? 'text-neutral-900 dark:text-white' : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-white'
+                    isActive
+                      ? "text-neutral-900 dark:text-white"
+                      : "text-neutral-500 hover:text-neutral-900 dark:hover:text-white"
                   }`}
                 >
                   {link.name}
@@ -79,7 +80,11 @@ export default function Header() {
               aria-label="Toggle theme"
               className="w-9 h-9 rounded-xl border border-neutral-200 dark:border-neutral-800 flex items-center justify-center transition-all hover:bg-neutral-100 dark:hover:bg-neutral-900"
             >
-              {theme === 'light' ? <Moon className="w-3.5 h-3.5" /> : <Sun className="w-3.5 h-3.5" />}
+              {theme === "light" ? (
+                <Moon className="w-3.5 h-3.5" />
+              ) : (
+                <Sun className="w-3.5 h-3.5" />
+              )}
             </button>
 
             <Link
@@ -94,16 +99,20 @@ export default function Header() {
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="md:hidden w-9 h-9 rounded-xl border border-neutral-200 dark:border-neutral-800 flex items-center justify-center"
             >
-              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+              {mobileMenuOpen ? (
+                <X className="w-4 h-4" />
+              ) : (
+                <Menu className="w-4 h-4" />
+              )}
             </button>
           </div>
         </div>
       </header>
 
       {/* Mobile Menu */}
-      <div 
+      <div
         className={`fixed inset-0 z-40 md:hidden bg-white/95 dark:bg-[#060606]/95 backdrop-blur-2xl transition-opacity duration-300 flex flex-col justify-center px-8 ${
-          mobileMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
+          mobileMenuOpen ? "opacity-100" : "opacity-0 pointer-events-none"
         }`}
       >
         <nav className="flex flex-col gap-8">

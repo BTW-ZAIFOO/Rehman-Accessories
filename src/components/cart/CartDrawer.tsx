@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import React from 'react';
-import Image from 'next/image';
-import { motion, AnimatePresence } from 'framer-motion';
-import { useCart } from '@/context/CartContext';
-import { getVariantLabel } from '@/types/product';
+import React from "react";
+import Image from "next/image";
+import { motion, AnimatePresence } from "framer-motion";
+import { useCart } from "@/context/CartContext";
+import { getVariantLabel } from "@/types/product";
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -12,7 +12,8 @@ interface CartDrawerProps {
 }
 
 export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
-  const { cart, cartSubtotal, cartCount, updateQuantity, removeFromCart } = useCart();
+  const { cart, cartSubtotal, cartCount, updateQuantity, removeFromCart } =
+    useCart();
 
   return (
     <AnimatePresence>
@@ -29,17 +30,19 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
 
           {/* Drawer Panel */}
           <motion.div
-            initial={{ x: '100%' }}
+            initial={{ x: "100%" }}
             animate={{ x: 0 }}
-            exit={{ x: '100%' }}
-            transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+            exit={{ x: "100%" }}
+            transition={{ type: "spring", damping: 25, stiffness: 200 }}
             className="fixed bottom-0 right-0 top-0 z-50 flex h-full w-full max-w-md flex-col border-l border-white/10 bg-neutral-950/90 text-white shadow-2xl backdrop-blur-2xl"
           >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-white/10 p-6">
               <div>
                 <h2 className="text-xl font-bold tracking-tight">Your Cart</h2>
-                <p className="text-xs text-neutral-400 mt-1">{cartCount} {cartCount === 1 ? 'item' : 'items'} in your bag</p>
+                <p className="text-xs text-neutral-400 mt-1">
+                  {cartCount} {cartCount === 1 ? "item" : "items"} in your bag
+                </p>
               </div>
               <button
                 onClick={onClose}
@@ -54,8 +57,10 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
               {cart.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center text-center space-y-3">
                   <span className="text-4xl">🛒</span>
-                  <p className="text-sm text-neutral-400">Your bag is currently empty.</p>
-                  <button 
+                  <p className="text-sm text-neutral-400">
+                    Your bag is currently empty.
+                  </p>
+                  <button
                     onClick={onClose}
                     className="text-xs font-medium uppercase tracking-widest text-neutral-200 underline underline-offset-4 hover:text-white"
                   >
@@ -64,7 +69,10 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                 </div>
               ) : (
                 cart.map((item) => {
-                  const baseNum = parseFloat(item.product.basePrice.replace(/[^0-9.]/g, '')) || 0;
+                  const baseNum =
+                    parseFloat(
+                      item.product.basePrice.replace(/[^0-9.]/g, ""),
+                    ) || 0;
                   const modifier = item.selectedVariant?.priceModifier || 0;
                   const singleItemCost = baseNum + modifier;
 
@@ -89,7 +97,9 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                       <div className="flex flex-1 flex-col justify-between min-w-0">
                         <div>
                           <div className="flex justify-between items-start gap-2">
-                            <h3 className="truncate text-sm font-semibold text-neutral-100">{item.product.name}</h3>
+                            <h3 className="truncate text-sm font-semibold text-neutral-100">
+                              {item.product.name}
+                            </h3>
                             <button
                               onClick={() => removeFromCart(item.id)}
                               className="text-xs text-neutral-500 hover:text-red-400 transition shrink-0"
@@ -107,14 +117,24 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                         <div className="flex items-center justify-between mt-2">
                           <div className="flex items-center rounded-md bg-neutral-900 border border-white/10 p-0.5">
                             <button
-                              onClick={() => updateQuantity(item.id, 'decrement')}
+                              onClick={() =>
+                                updateQuantity(item.id, "decrement")
+                              }
                               className="px-2 py-0.5 text-xs text-neutral-400 hover:text-white transition"
-                            >-</button>
-                            <span className="px-2 text-xs font-mono font-medium">{item.quantity}</span>
+                            >
+                              -
+                            </button>
+                            <span className="px-2 text-xs font-mono font-medium">
+                              {item.quantity}
+                            </span>
                             <button
-                              onClick={() => updateQuantity(item.id, 'increment')}
+                              onClick={() =>
+                                updateQuantity(item.id, "increment")
+                              }
                               className="px-2 py-0.5 text-xs text-neutral-400 hover:text-white transition"
-                            >+</button>
+                            >
+                              +
+                            </button>
                           </div>
                           <span className="text-sm font-mono text-neutral-200">
                             ${(singleItemCost * item.quantity).toFixed(2)}
@@ -132,15 +152,17 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
               <div className="border-t border-white/10 p-6 bg-neutral-900/50 backdrop-blur-md space-y-4">
                 <div className="flex items-center justify-between text-sm font-semibold">
                   <span className="text-neutral-400">Subtotal</span>
-                  <span className="text-lg text-white">${cartSubtotal.toFixed(2)}</span>
+                  <span className="text-lg text-white">
+                    ${cartSubtotal.toFixed(2)}
+                  </span>
                 </div>
-                
+
                 <p className="text-[11px] text-neutral-500 text-center leading-relaxed">
                   Shipping costs and taxes are calculated at checkout.
                 </p>
 
                 <button
-                  onClick={() => alert('Proceeding to checkout...')}
+                  onClick={() => alert("Proceeding to checkout...")}
                   className="w-full rounded-xl bg-white py-3.5 text-center text-sm font-bold text-black hover:bg-neutral-200 transition-all active:scale-[0.98]"
                 >
                   Proceed to Checkout
