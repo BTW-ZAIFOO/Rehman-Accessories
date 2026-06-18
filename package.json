@@ -2,12 +2,13 @@
   "name": "rehman-accessories",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "db:seed": "node -r dotenv/config src/scripts/seed.ts dotenv_config_path=.env.local"
+    "db:seed": "tsx --env-file=.env.local src/scripts/seed.ts"
   },
   "dependencies": {
     "framer-motion": "^12.40.0",

@@ -1,11 +1,5 @@
-import * as dotenv from 'dotenv';
-import path from 'path';
-
-// Force load .env.local from the project root directory
-dotenv.config({ path: path.resolve(process.cwd(), '.env.local') });
-
-import { connectToDatabase } from '../lib/db';
-import Product from '../models/Product';
+import { connectToDatabase } from '@/lib/db';
+import Product from '@/models/Product';
 
 const seedPayload = [
   {
@@ -39,12 +33,6 @@ const seedPayload = [
 ];
 
 async function runSeeder() {
-  // Validate presence of URI before attempting connection
-  if (!process.env.MONGODB_URI) {
-    console.error('Critical Error: MONGODB_URI is undefined. Ensure .env.local exists in the project root.');
-    process.exit(1);
-  }
-
   try {
     console.log('Connecting to database...');
     await connectToDatabase();
