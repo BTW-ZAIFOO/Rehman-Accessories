@@ -1,6 +1,5 @@
 /**
- * Strict product categorization matrix.
- * Maps directly to global catalog filtering and navigation routes.
+ * Product categories for catalog filtering and site navigation.
  */
 export type AccessoryCategory = 
   | 'Protection' 
@@ -11,28 +10,22 @@ export type AccessoryCategory =
   | 'Panels';
 
 /**
- * Global stock condition metric flags.
+ * Real-time inventory status indicators.
  */
 export type ProductAvailability = 'In Stock' | 'Limited' | 'Coming Soon';
 
 /**
- * High-fidelity variant specifications for modular internal architectures.
- * Implements loose optional parameters with predefined type configurations.
+ * Optional attributes for product variants.
  */
 export interface ProductVariant {
-  /** Visual presentation property (e.g., "Carbon Black", "Titanium Gray") */
   color?: string;
-  /** Internal hardware fuel capacities (e.g., "3227mAh") */
-  capacity?: string;      
-  /** Digital layer glass structures (e.g., "Super AMOLED", "OLED") */
-  panelType?: string;     
-  /** Numeric price shifts reserved for upcoming runtime commerce additions */
-  priceModifier?: number;  
+  capacity?: string;
+  panelType?: string;
+  priceModifier?: number;
 }
 
 /**
- * Root product database entry schema blueprint.
- * Clean, scannable architecture structured for high-performance rendering.
+ * Core product interface defining the structure for catalog data.
  */
 export interface Product {
   id: string;
@@ -40,28 +33,21 @@ export interface Product {
   slug: string;
   category: AccessoryCategory;
   description: string;
-  /** Presentation-tier pricing indicator (e.g., "Premium Quality", "Elite Tier Repair") */
-  basePrice: string;       
+  /** Display price or pricing status (e.g., "$49.99" or "Inquire") */
+  basePrice: string;
   imageUrl: string;
-  /** Array of verified compatible device targets */
-  compatibleModels: string[]; 
-  /** High-value characteristic highlights processed in modal detail popups */
-  features: string[];      
+  /** List of device models compatible with this product */
+  compatibleModels: string[];
+  /** Key features for product detail highlights */
+  features: string[];
   variants?: ProductVariant[];
   isTrending: boolean;
   availability: ProductAvailability;
 }
 
-// ==========================================
-// Type Guards & Utility Helper Extensions
-// ==========================================
-
 /**
- * Run-time helper utility to immediately pull the primary attribute value of an active variant node.
+ * Utility to extract the primary display label from a variant.
  */
 export function getVariantLabel(variant: ProductVariant): string {
-  if (variant.color) return variant.color;
-  if (variant.capacity) return variant.capacity;
-  if (variant.panelType) return variant.panelType;
-  return 'Standard Edition';
+  return variant.color || variant.capacity || variant.panelType || 'Standard';
 }

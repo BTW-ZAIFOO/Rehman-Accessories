@@ -12,13 +12,13 @@ export default function ShowroomSpotlight({ products }: ShowroomSpotlightProps) 
   const router = useRouter();
 
   return (
-    <section className="w-full max-w-7xl mx-auto px-6 py-24 border-t border-neutral-200/60 dark:border-neutral-800/60 animate-slide-up [animation-delay:250ms]">
-      <div className="flex flex-col mb-12 space-y-1.5">
-        <h2 className="text-xl font-black tracking-tight uppercase" style={{ color: 'var(--accent)' }}>
+    <section className="w-full max-w-7xl mx-auto px-6 py-24 border-t border-neutral-200 dark:border-neutral-800">
+      <div className="flex flex-col mb-12 space-y-2">
+        <h2 className="text-xl font-bold tracking-tight uppercase text-neutral-900 dark:text-white">
           Showroom Spotlight
         </h2>
-        <p className="text-xs" style={{ color: 'var(--muted)' }}>
-          High-demand component metrics and hot-swappable enterprise assets.
+        <p className="text-sm text-neutral-500">
+          Essential hardware and high-performance replacement parts.
         </p>
       </div>
 
@@ -26,55 +26,51 @@ export default function ShowroomSpotlight({ products }: ShowroomSpotlightProps) 
         {products.map((product) => (
           <div 
             key={product.id}
-            className="group rounded-2xl overflow-hidden bg-white dark:bg-[#0c0c0c] border transition-all duration-500 hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between"
-            style={{ borderColor: 'var(--card-border)' }}
+            className="group rounded-2xl overflow-hidden bg-white dark:bg-neutral-900/30 border border-neutral-200 dark:border-neutral-800 transition-all duration-300 hover:shadow-lg flex flex-col"
           >
-            {/* Visual Framing Node Container */}
-            <div className="w-full h-48 relative overflow-hidden bg-neutral-50 dark:bg-neutral-900 border-b transition-colors" style={{ borderColor: 'var(--card-border)' }}>
+            {/* Image Container */}
+            <div className="w-full h-56 relative overflow-hidden bg-neutral-100 dark:bg-neutral-950">
               {product.imageUrl ? (
                 <img 
                   src={product.imageUrl} 
                   alt={product.name}
-                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   loading="lazy"
                 />
               ) : (
-                <div className="w-full h-full flex items-center justify-center bg-neutral-100 dark:bg-neutral-900">
-                  <span className="text-[9px] font-black uppercase tracking-widest opacity-20" style={{ color: 'var(--accent)' }}>Spec Studio Frame</span>
+                <div className="w-full h-full flex items-center justify-center text-neutral-400">
+                  <span>No Image</span>
                 </div>
               )}
             </div>
 
-            <div className="p-6 space-y-4 grow flex flex-col justify-between">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-900 text-neutral-500 border border-neutral-200 dark:border-neutral-800">
-                    {product.category}
-                  </span>
-                  <span className="text-[9px] font-bold text-emerald-500 uppercase tracking-wider flex items-center gap-1.5">
-                    <span className="w-1 h-1 rounded-full bg-emerald-500捷 animate-pulse" />
-                    {product.availability}
-                  </span>
-                </div>
-                <h3 className="text-sm font-black uppercase tracking-tight line-clamp-1" style={{ color: 'var(--accent)' }}>
-                  {product.name}
-                </h3>
-                <p className="text-xs line-clamp-2 leading-relaxed opacity-80" style={{ color: 'var(--muted)' }}>
-                  {product.description}
-                </p>
+            <div className="p-6 flex flex-col grow">
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-[10px] font-bold uppercase tracking-widest px-2 py-1 rounded bg-neutral-100 dark:bg-neutral-800 text-neutral-500">
+                  {product.category}
+                </span>
+                <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-500 uppercase tracking-wider">
+                  {product.availability}
+                </span>
               </div>
+              
+              <h3 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white mb-2 line-clamp-1">
+                {product.name}
+              </h3>
+              <p className="text-xs leading-relaxed text-neutral-500 dark:text-neutral-400 mb-6 line-clamp-2 grow">
+                {product.description}
+              </p>
 
-              {/* Dynamic Action Block */}
-              <div className="p-0 pt-4 flex items-center justify-between border-t border-dashed mt-4" style={{ borderColor: 'var(--card-border)' }}>
-                <div className="flex flex-col">
-                  <span className="text-[8px] font-black uppercase tracking-wider opacity-30" style={{ color: 'var(--accent)' }}>Valuation</span>
-                  <span className="text-xs font-black tracking-tight" style={{ color: 'var(--accent)' }}>{product.basePrice}</span>
-                </div>
+              {/* Action Area */}
+              <div className="pt-4 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-between mt-auto">
+                <span className="text-sm font-bold text-neutral-900 dark:text-white">
+                  {product.basePrice}
+                </span>
                 <button
-                  onClick={() => router.push('/catalog')}
-                  className="text-[9px] tracking-widest font-bold uppercase px-4 py-2.5 rounded-xl cursor-pointer transition-all duration-300 bg-neutral-950 dark:bg-white text-white dark:text-black hover:opacity-80 active:scale-95 shadow-sm"
+                  onClick={() => router.push(`/product/${product.id}`)}
+                  className="text-[10px] tracking-widest font-bold uppercase px-4 py-2.5 rounded-xl bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 transition-transform hover:scale-[1.02]"
                 >
-                  View Blueprint
+                  View Details
                 </button>
               </div>
             </div>

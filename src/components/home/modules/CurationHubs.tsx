@@ -27,13 +27,13 @@ export default function CurationHubs({ hubs }: CurationHubsProps) {
   };
 
   return (
-    <section className="w-full max-w-7xl mx-auto px-6 py-24 animate-slide-up [animation-delay:200ms]">
-      <div className="flex flex-col mb-12 space-y-1.5">
-        <h2 className="text-xl font-black tracking-tight uppercase" style={{ color: 'var(--accent)' }}>
-          Core Curation Hubs
+    <section className="w-full max-w-7xl mx-auto px-6 py-24 animate-in fade-in duration-700">
+      <div className="flex flex-col mb-12 space-y-2">
+        <h2 className="text-xl font-bold tracking-tight uppercase text-neutral-900 dark:text-white">
+          Our Collections
         </h2>
-        <p className="text-xs" style={{ color: 'var(--muted)' }}>
-          Select a specialized segment loop to filter and view the structural matrix array.
+        <p className="text-sm text-neutral-500">
+          Precision-engineered accessories for your daily devices.
         </p>
       </div>
 
@@ -42,23 +42,23 @@ export default function CurationHubs({ hubs }: CurationHubsProps) {
           <div 
             key={hub.title}
             onClick={() => handleCategoryClick(hub.category)}
-            className="group relative p-8 rounded-2xl glass-panel transition-all duration-500 hover:-translate-y-1 cursor-pointer flex flex-col justify-between min-h-[190px] shadow-2xs hover:shadow-lg hover:border-neutral-400 dark:hover:border-neutral-700"
+            className="group relative p-8 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white/50 dark:bg-neutral-900/50 backdrop-blur-sm transition-all duration-300 hover:border-neutral-400 dark:hover:border-neutral-600 hover:-translate-y-1 cursor-pointer flex flex-col justify-between min-h-[190px]"
           >
-            <div className="space-y-2.5">
-              <span className="text-[9px] font-black uppercase tracking-widest opacity-40" style={{ color: 'var(--accent)' }}>
+            <div className="space-y-3">
+              <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-400 dark:text-neutral-500">
                 {hub.count}
               </span>
-              <h3 className="text-lg font-black uppercase tracking-tight transition-opacity group-hover:opacity-80" style={{ color: 'var(--accent)' }}>
+              <h3 className="text-lg font-bold uppercase tracking-tight text-neutral-900 dark:text-white group-hover:text-neutral-600 dark:group-hover:text-neutral-300 transition-colors">
                 {hub.title}
               </h3>
-              <p className="text-xs leading-relaxed max-w-md opacity-80" style={{ color: 'var(--muted)' }}>
+              <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-400 max-w-sm">
                 {hub.desc}
               </p>
             </div>
             
-            <div className="flex items-center gap-1 text-[10px] font-bold tracking-widest uppercase mt-6 transition-all group-hover:opacity-70" style={{ color: 'var(--accent)' }}>
-              <span>Browse Array Matrix</span> 
-              <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            <div className="flex items-center gap-1.5 text-[11px] font-bold tracking-widest uppercase mt-8 text-neutral-900 dark:text-white group-hover:gap-2.5 transition-all">
+              <span>View Collection</span> 
+              <ArrowUpRight className="w-3.5 h-3.5" />
             </div>
           </div>
         ))}

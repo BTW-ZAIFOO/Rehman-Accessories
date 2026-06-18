@@ -21,59 +21,59 @@ export default function Home() {
     {
       title: 'Device Protection',
       category: 'Protection' as AccessoryCategory,
-      desc: 'Premium armored architecture, scratch-resistant protection matrices, and structural impact lens shields.',
-      count: 'Premium Shielding'
+      desc: 'Precision-engineered armor and impact-resistant shields designed to keep your device in pristine condition.',
+      count: 'Premium Selection'
     },
     {
       title: 'Intelligent Power',
       category: 'Power' as AccessoryCategory,
-      desc: 'Next-gen compact GaN chargers, rugged high-frequency braided data lines, and dynamic power hubs.',
-      count: 'Charging Modules'
+      desc: 'Next-gen GaN chargers and ultra-durable braided cables designed for fast, efficient, and safe daily power.',
+      count: 'Charging Essentials'
     },
     {
-      title: 'Internal Battery Cells',
+      title: 'Replacement Batteries',
       category: 'Batteries' as AccessoryCategory,
-      desc: 'Zero-cycle, high-density premium chemical internal architecture cells built for precision durability.',
-      count: 'OEM Matrix Specifications'
+      desc: 'Revive your device with zero-cycle, high-density cells that meet the highest standards of performance and longevity.',
+      count: 'OEM Standard'
     },
     {
-      title: 'High-Fidelity Display Panels',
+      title: 'Display Panels',
       category: 'Panels' as AccessoryCategory,
-      desc: 'Grade-A native replacement AMOLED digitized modular screens matching structural performance factors.',
-      count: '120Hz Native Core'
+      desc: 'Experience vibrant visuals with our Grade-A replacement AMOLED screens, perfectly color-calibrated for your device.',
+      count: 'High-Fidelity'
     }
   ];
 
   const qualityManifesto = [
     {
-      icon: <ShieldCheck className="w-5 h-5 opacity-70" style={{ color: 'var(--accent)' }} />,
-      title: 'Resilient Quality Engineering',
-      body: 'Every armor solution and structural screen panel undergoes rigorous dimensional tolerance testing to guarantee an exact architectural fit.'
+      icon: <ShieldCheck className="w-5 h-5 text-neutral-900 dark:text-white" />,
+      title: 'Precision Fit',
+      body: 'Every screen panel and protective case undergoes rigorous testing to guarantee a flawless, factory-grade fit for your device.'
     },
     {
-      icon: <Zap className="w-5 h-5 opacity-70" style={{ color: 'var(--accent)' }} />,
-      title: 'Intelligent Cell Safety',
-      body: 'Our power adapters and premium replacement battery matrices feature smart overcurrent chips to safeguard core hardware boards.'
+      icon: <Zap className="w-5 h-5 text-neutral-900 dark:text-white" />,
+      title: 'Safety First',
+      body: 'Our power adapters and replacement batteries feature advanced smart-circuit protection to safeguard your device’s core hardware.'
     },
     {
-      icon: <Gem className="w-5 h-5 opacity-70" style={{ color: 'var(--accent)' }} />,
-      title: 'Fidelity Guaranteed',
-      body: 'Display panel units feature original touch responsiveness, native hardware refresh loops, and accurate color balance curves.'
+      icon: <Gem className="w-5 h-5 text-neutral-900 dark:text-white" />,
+      title: 'Uncompromising Fidelity',
+      body: 'We source only premium components that match original touch responsiveness, color depth, and refresh rate standards.'
     }
   ];
 
   return (
     <div className="w-full min-h-screen flex flex-col items-center selection:bg-neutral-800 selection:text-white dark:selection:bg-white dark:selection:text-black">
-      {/* Component Layer 1: Main Title Canvas Block */}
+      {/* Hero Section */}
       <HeroCanvas popularModels={popularModels} />
 
-      {/* Component Layer 2: Filterable Navigation Arrays */}
+      {/* Categories */}
       <CurationHubs hubs={curationHubs} />
 
-      {/* Component Layer 3: Showroom Spotlight Real */}
+      {/* Trending Products */}
       <ShowroomSpotlight products={trendingProducts} />
 
-      {/* Component Layer 4: Quality Pillars Node Map */}
+      {/* Our Quality Promise */}
       <QualityManifesto manifesto={qualityManifesto} />
     </div>
   );
